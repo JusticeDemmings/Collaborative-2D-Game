@@ -17,7 +17,7 @@ public class Player
     {
         Position = Window.Size / 2;
         Velocity = Vector2.Zero;
-        Acceleration = new Vector2(0, 50);
+        Acceleration = new Vector2(0, 75);
         Size = new Vector2(20, 30);
     }
 
@@ -48,7 +48,9 @@ public class Player
             Position.Y = Window.Height - Size.Y / 2;
             if (Velocity.Y > 0) { Velocity.Y = 0; }
         }
-
+        Draw.FillColor = new(0, 0, 255);
+        if (IsGrounded) { Draw.FillColor = new(0, 128, 255); }
+        Draw.LineSize = 2;
         Draw.Rectangle(Position - Size / 2, Size);
 
     }

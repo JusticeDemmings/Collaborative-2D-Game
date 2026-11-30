@@ -21,7 +21,7 @@ namespace MohawkGame2D
             Window.SetTitle("Collaborative 2D Game");
             Window.SetSize(800, 600);
             P1.Setup();
-            Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height * 0.75f), new Vector2(100, 10)));
+            Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height * 0.75f), new Vector2(150, 20), [0, 0], [0, 0]));
         }
 
         /// <summary>
@@ -34,7 +34,15 @@ namespace MohawkGame2D
             foreach (Platform platform in Platforms)
             {
                 platform.Update();
-                platform.PlayerCollision(P1);
+            }
+            foreach (Platform platform in Platforms)
+            {
+                if (platform.PlayerCollision(P1)) 
+                {
+                    P1.IsGrounded = true;
+                    break; 
+                }
+                P1.IsGrounded = false;
             }
         }
     }

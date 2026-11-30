@@ -1,61 +1,45 @@
-﻿using System.Collections.Generic;
+﻿using System;
 using System.Numerics;
 
 namespace MohawkGame2D;
 
-public class Platform(Vector2 Position, Vector2 Size)
+public class Platform(Vector2 Position, Vector2 Size, float[] OscillationX, float[] OscillationY)
 {
+    public Vector2 StartPosition = Position;
     public Vector2 Position = Position;
     public Vector2 Size = Size;
+    public float[] OscillationX = OscillationX;
+    public float[] OscillationY = OscillationY;
 
     public void Update()
     {
+        Draw.FillColor = Color.Gray;
+        Draw.LineSize = 1;
+        Position = StartPosition + new Vector2(OscillationX[0] * MathF.Sin(OscillationX[1] * MathF.Tau * Time.SecondsElapsed), OscillationY[0] * MathF.Sin(OscillationY[1] * MathF.Tau * Time.SecondsElapsed));
         Draw.Rectangle(Position - Size / 2, Size);
     }
-    public void PlayerCollision(Player Player)
+    public bool PlayerCollision(Player Player)
     {
-        var playerBounds = new Dictionary<string, float>
+        if (Player.Position.X + Player.Size.X / 2 > Position.X - Size.X / 2 & Player.Position.X - Player.Size.X / 2 < Position.X + Size.X / 2 & (Player.Position.Y + Player.Size.Y / 2 > Position.Y - Size.Y / 2 & Player.Velocity.Y > 0))
         {
-            ["left"] = Player.Position.X - Player.Size.X / 2,
-            ["right"] = Player.Position.X + Player.Size.X / 2,
-            ["top"] = Player.Position.Y - Player.Size.Y / 2,
-            ["bottom"] = Player.Position.Y + Player.Size.Y / 2,
-        };
-        var platformBounds = new Dictionary<string, float>
-        {
-            ["left"] = Position.X - Size.X / 2,
-            ["right"] = Position.X + Size.X / 2,
-            ["top"] = Position.Y - Size.Y / 2,
-            ["bottom"] = Position.Y + Size.Y / 2,
-        };
-        if (playerBounds["left"] < platformBounds["right"] &
-            playerBounds["right"] > platformBounds["left"] &
-            playerBounds["bottom"] > platformBounds["top"] &
-            playerBounds["top"] < platformBounds["bottom"])
-        {
-            if (playerBounds["left"] <= platformBounds["right"])
+            if (Player.Position.X + Player.Size.X / 2 > Position.X - Size.X / 2 & !(Player.Position.X - Player.Size.X / 2 < Position.X + Size.X / 2))
             {
-                Player.Position.X = platformBounds["right"] - Player.Size.X / 2;
-                return;
+                Player.Position.X = Position.X - Size.X / 2 + Player.Size.X / 2;
             }
-            if (playerBounds["right"] >= platformBounds["left"])
+            else if (Player.Position.X - Player.Size.X / 2 < Position.X + Size.X / 2 & !(Player.Position.X + Player.Size.X / 2 > Position.X - Size.X / 2))
             {
-                Player.Position.X = platformBounds["left"] + Player.Size.X / 2;
-                return;
+                Player.Position.X = Position.X + Size.X / 2 - Player.Size.X / 2;
             }
-            if (playerBounds["bottom"] >= platformBounds["top"])
+            else
             {
-                Player.Position.Y = platformBounds["top"] - Player.Size.Y / 2;
-                Player.Velocity.Y = 0;
-                Player.IsGrounded = true;
-                return;
-            }
-            if (playerBounds["top"] <= platformBounds["bottom"] & Player.Velocity.Y > 0)
-            {
-                Player.Position.Y = platformBounds["bottom"] + Player.Size.Y / 2;
-                Player.Velocity.Y = 0;
-                return;
+                if (Player.Position.Y + Player.Size.Y / 2 > Position.Y - Size.Y / 2 & !(Player.Position.Y - Player.Size.Y / 2 > Position.Y + Size.Y / 2) & Player.Velocity.Y > 0)
+                {
+                    Player.Position.Y = Position.Y - Size.Y / 2 - Player.Size.Y / 2;
+                    Player.Velocity.Y = 0;
+                    return true;
+                }
             }
         }
+        return false;
     }
 }
