@@ -9,49 +9,75 @@ public class Player
 {
     public Vector2 Position;
     public Vector2 Velocity;
-    public Vector2 Acceleration;
     public Vector2 Size;
     public bool IsGrounded;
+    public int CoyoteFrames;
 
-    public void Setup()
+    const float Friction = 1800; // How fast you slow down when grounded.
+    const float JumpForce = -700;
+    const float TerminalVelocity = 750; // Maximum falling speed.
+    const float MovementSpeed = 1750; // How fast you reach maximum speed.
+    const float MaxSpeed = 400; // Maximum horizontal velocity.
+    const float Gravity = 1200;
+
+    public Player()
     {
         Position = Window.Size / 2;
         Velocity = Vector2.Zero;
-        Acceleration = new Vector2(0, 75);
         Size = new Vector2(20, 30);
+        CoyoteFrames = 6;
     }
 
+    /// <summary>
+    /// Calculates the position and velocity of the player in the next frame. Used primarily in collision detection.
+    /// </summary>
+    /// <returns>
+    /// An array containing the player's position and velocity in the next frame.
+    /// </returns>
+    public dynamic[] GetNextPosition()
+    {
+        Vector2 updatedVelocity = Velocity;
+        float movementVector = Input.GetAxis(KeyboardKey.A, KeyboardKey.D);
+        if (movementVector != 0) // Move player if 'A' or 'D' is pressed, but not both
+        {
+            updatedVelocity.X += movementVector * MovementSpeed * Time.DeltaTime;
+            updatedVelocity.X = Math.Clamp(updatedVelocity.X, -MaxSpeed, MaxSpeed); // Capping movement speed
+        }
+        else // Applying friction
+        {
+            if (Math.Abs(updatedVelocity.X) <= Friction * Time.DeltaTime)
+            {
+                updatedVelocity.X = 0; // Preventing overshooting
+            }
+            else
+            {
+                updatedVelocity.X -= MathF.CopySign(Friction * Time.DeltaTime, updatedVelocity.X);
+            }
+        }
+        if (IsGrounded & Input.IsKeyboardKeyPressed(KeyboardKey.Space)) // Only allowing jumping when player is grounded.
+        {
+            IsGrounded = false;
+            updatedVelocity.Y = JumpForce;
+            CoyoteFrames = 0;
+        }
+        if (!IsGrounded) // Applying gravity if not grounded.
+        {
+            updatedVelocity.Y += Gravity * Time.DeltaTime;
+            if (updatedVelocity.Y > TerminalVelocity) { updatedVelocity.Y = TerminalVelocity; }
+        }
+        return [Position + updatedVelocity * Time.DeltaTime, updatedVelocity];
+    }
     public void Update()
     {
-        Position += (Velocity * Time.DeltaTime) + (Acceleration * 0.5f * MathF.Pow(Time.DeltaTime, 2));
-        Velocity += Acceleration * Time.DeltaTime;
+        dynamic[] _ = GetNextPosition();
+        Position = _[0];
+        Velocity = _[1];
 
-        // Border Collision Detection
-        if (Position.X <= Size.X / 2) // Left
-        {
-            Position.X = Size.X / 2;
-            if (Velocity.X < 0) { Velocity.X = 0; }
-        }
-        if (Position.X >= Window.Width - Size.X / 2) // Right
-        {
-            Position.X = Window.Width - Size.X / 2;
-            if (Velocity.X > 0) { Velocity.X = 0; }
-        }
-        if (Position.Y <= Size.Y / 2) // Top
-        {
-            Position.Y = Size.Y / 2;
-            if (Velocity.Y < 0) { Velocity.Y = 0; }
-        }
-        if (Position.Y >= Window.Height - Size.Y / 2) // Bottom
-        {
-            IsGrounded = true;
-            Position.Y = Window.Height - Size.Y / 2;
-            if (Velocity.Y > 0) { Velocity.Y = 0; }
-        }
         Draw.FillColor = new(0, 0, 255);
         if (IsGrounded) { Draw.FillColor = new(0, 128, 255); }
         Draw.LineSize = 2;
         Draw.Rectangle(Position - Size / 2, Size);
-
+        Text.Size = 20;
+        //Text.Draw($"{CoyoteFrames}", Position - new Vector2(10, Size.Y));
     }
 }

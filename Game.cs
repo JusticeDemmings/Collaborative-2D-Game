@@ -11,7 +11,7 @@ namespace MohawkGame2D
     /// </summary>
     public class Game
     {
-        Player P1 = new();
+        Player P1;
         List<Platform> Platforms = [];
         /// <summary>
         ///     Setup runs once before the game loop begins.
@@ -20,8 +20,11 @@ namespace MohawkGame2D
         {
             Window.SetTitle("Collaborative 2D Game");
             Window.SetSize(800, 600);
-            P1.Setup();
+            P1 = new();
             Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height * 0.75f), new Vector2(150, 20), [0, 0], [0, 0]));
+            Platforms.Add(new(new Vector2(Window.Width * 0.25f, Window.Height * 0.5f), new Vector2(150, 20), [0, 0], [0, 0]));
+            Platforms.Add(new(new Vector2(Window.Width * 0.75f, Window.Height * 0.5f), new Vector2(150, 20), [0, 0], [0, 0]));
+            Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height), new Vector2(Window.Width, 5), [0, 0], [0, 0]));
         }
 
         /// <summary>
@@ -34,16 +37,9 @@ namespace MohawkGame2D
             foreach (Platform platform in Platforms)
             {
                 platform.Update();
+                platform.PlayerCollision(P1);
             }
-            foreach (Platform platform in Platforms)
-            {
-                if (platform.PlayerCollision(P1)) 
-                {
-                    P1.IsGrounded = true;
-                    break; 
-                }
-                P1.IsGrounded = false;
-            }
+            
         }
     }
 
