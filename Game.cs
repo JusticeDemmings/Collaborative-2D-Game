@@ -13,9 +13,10 @@ namespace MohawkGame2D
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
+        Scoreboard scoreboard = new Scoreboard();
         public void Setup()
         {
-
+            Window.SetSize(1920, 1080); // or fullscreen
         }
 
         /// <summary>
@@ -23,7 +24,14 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
+            Window.ClearBackground(Color.White);
+            
+            scoreboard.DrawScoreboard(); // Example of using the scoreboard
 
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space)) //change to down to make it rain!
+            {
+                scoreboard.AddScore(); // Example of adding score when space is pressed
+            }
         }
     }
 
