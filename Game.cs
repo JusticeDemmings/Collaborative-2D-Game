@@ -1,4 +1,5 @@
 ﻿// Include the namespaces (code libraries) you need below.
+using Raylib_cs;
 using System;
 using System.Numerics;
 
@@ -10,12 +11,36 @@ namespace MohawkGame2D
     /// </summary>
     public class Game
     {
+        //Structs for Win/Lose and Audio
+        bool gameOver = false;
+        bool win = false;
+        Music bgm;
+        Sound lose;
+        Sound vic;
+
+        public void RestartGame()
+        {
+            //Reset Game States
+            gameOver = false;
+            win = false;
+        }
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
         public void Setup()
         {
+            //Window Setup
+            Window.SetSize(1920, 1080);
+            Window.ClearBackground(Color.Black);
 
+            //Relative Paths for Audio
+            bgm = Audio.LoadMusic("MohawkGame2D/Audio/Neon Starlight Loop1.mp3");
+            lose = Audio.LoadSound("MohawkGame2D/Audio/CGP Loss.mp3");
+            vic = Audio.LoadSound("MohawkGame2D/Audio/CGP Win.wav");
+
+            //Set bgm volume and play
+            Audio.SetVolume(bgm, 1.0f);
+            Audio.Play(bgm);
         }
 
         /// <summary>
@@ -23,7 +48,54 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
+            //Loss State
+            if (gameOver == true)
+            {
+                //Loss Screen
+                Window.ClearBackground(Color.Red);
+                Audio.Pause(bgm);
+                Text.Size = 150;
+                Text.Color = Color.Black;
+                Text.Draw("Game Over", 600, 340);
+                Text.Size = 40;
+                Text.Draw("Press R to Restart", 750, 540);
+                Audio.Play(lose);
 
+                //Loss Reset
+                if (Input.IsKeyboardKeyPressed(KeyboardKey.R) == true)
+                {
+                    RestartGame();
+                    Audio.Resume(bgm);
+                }
+
+                return;
+            }
+
+            //Win State
+            if (win == true)
+            {
+                //Win Screen
+                Window.ClearBackground(Color.Green);
+                Audio.Pause(bgm);
+                Text.Color = Color.Yellow;
+                Text.Size = 150;
+                Text.Draw("You Win!", 600, 340);
+                Text.Size = 40;
+                Text.Draw("Press R to Restart", 750, 540);
+                Audio.Play(vic);
+
+                //Win Reset
+                if (Input.IsKeyboardKeyPressed(KeyboardKey.R) == true)
+                {
+                    RestartGame();
+                    Audio.Resume(bgm);
+                }
+
+                return;
+            }
+
+            //Loop bgm
+            Raylib.UpdateMusicStream(bgm);
         }
     }
 
