@@ -1,8 +1,9 @@
-﻿// Include the namespaces (code libraries) you need below.
+// Include the namespaces (code libraries) you need below.
+using MokawkGame2D;
 using Raylib_cs;
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using System.Numerics;
 
 namespace MohawkGame2D
@@ -21,16 +22,16 @@ namespace MohawkGame2D
         //Menu class instance
         themenu menu = new themenu();
 
+        Player P1 = new();
+        List<Platform> Platforms = [];
+        Star[] Stars = new Star[50];
+
         public void RestartGame()
         {
             //Reset Game States
             gameOver = false;
             win = false;
         }
-
-        Player P1 = new();
-        List<Platform> Platforms = [];
-        Star[] Stars = new Star[50];
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
@@ -56,13 +57,12 @@ namespace MohawkGame2D
             PlayerSprite.LoadSprites();
             red = new PlayerSprite(new Vector2(100, 100), 0);
             green = new PlayerSprite(new Vector2(300, 100), 1);
-            
-            Window.SetTitle("Collaborative 2D Game");
-            Window.SetSize(800, 600);
+
             for (int i = 0; i < Stars.Length; i++)
             {
                 Stars[i] = new();
             }
+            
             P1 = new();
             Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height * 0.75f), new Vector2(150, 10), [0, 0], [0, 0]));
             Platforms.Add(new(new Vector2(Window.Width * 0.25f, Window.Height * 0.5f), new Vector2(150, 10), [0, 0], [0, 0]));
@@ -142,7 +142,13 @@ namespace MohawkGame2D
                 // Example of adding score when space is pressed
                 scoreboard.AddScore();
             }
-            Window.ClearBackground(new Color(16));
+
+            // Red astronaut drawn on window
+            red.Draw();
+
+            // Green astronaut drawn on window
+            green.Draw();
+
             for (int i = 0; i < Stars.Length; i++)
             {
                 Stars[i].Update();
@@ -157,15 +163,6 @@ namespace MohawkGame2D
                 platform.Update();
                 platform.PlayerCollision(P1);
             }
-            
-        }
-    }
-
-            // Red astronaut drawn on window
-            red.Draw();
-
-            // Green astronaut drawn on window
-            green.Draw();
         }
     }
 }
