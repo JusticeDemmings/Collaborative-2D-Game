@@ -120,9 +120,13 @@ namespace MohawkGame2D
 
             // Red sprites move with WASD
             red.Update(Input.IsKeyboardKeyDown(KeyboardKey.A), Input.IsKeyboardKeyDown(KeyboardKey.D), Input.IsKeyboardKeyDown(KeyboardKey.W));
-            
+
+            red.KeepPlayerOnScreen(Window.Width, Window.Height);
+
             // Green sprites move with arrows
             green.Update(Input.IsKeyboardKeyDown(KeyboardKey.Left), Input.IsKeyboardKeyDown(KeyboardKey.Right), Input.IsKeyboardKeyDown(KeyboardKey.Up));
+
+            green.KeepPlayerOnScreen(Window.Width, Window.Height);
 
             if (menu.starting == false)
             {
@@ -164,6 +168,16 @@ namespace MohawkGame2D
             {
                 platform.Update();
                 platform.PlayerCollision(P1);
+            }
+
+            if (red.Position.Y + 32 >= Window.Height || green.Position.Y + 32 >= Window.Height)
+            {
+                gameOver = true;
+            }
+
+            if (red.Position.X < green.Position.X + 32 && red.Position.X + 32 > green.Position.X && red.Position.Y < green.Position.Y + 32 && red.Position.Y + 32 > green.Position.Y)
+            {
+                win = true;
             }
         }
     }
