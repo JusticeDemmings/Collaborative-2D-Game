@@ -1,29 +1,35 @@
-﻿// Include the namespaces (code libraries) you need below.
-using System;
-using System.Collections.Generic;
+﻿using System;
+using System.IO;
 using System.Numerics;
-using System.Runtime.InteropServices;
 
-// The namespace your code is in.
 namespace MohawkGame2D
 {
-    /// <summary>
-    ///     Your game code goes inside this class!
-    /// </summary>
     public class Game
     {
-        /// <summary>
-        ///     Setup runs once before the game loop begins.
-        /// </summary>
+        PlayerSprite red;
+        PlayerSprite green;
+
         public void Setup()
         {
+            // Player screen
+            Window.SetSize(1920, 1080);
+            Window.SetTitle("The Space Between");
+
+            // Initialize player characters
+            PlayerSprite.LoadSprites();
+            red = new PlayerSprite(new Vector2(100, 100), 0);
+            green = new PlayerSprite(new Vector2(300, 100), 1);
         }
 
-        /// <summary>
-        ///     Update runs every frame.
-        /// </summary>
         public void Update()
         {
+            Window.ClearBackground(Color.OffWhite);
+
+            red.Update(Input.IsKeyboardKeyDown(KeyboardKey.A), Input.IsKeyboardKeyDown(KeyboardKey.D), Input.IsKeyboardKeyDown(KeyboardKey.W)); // Red sprites move with WASD
+            green.Update(Input.IsKeyboardKeyDown(KeyboardKey.Left), Input.IsKeyboardKeyDown(KeyboardKey.Right), Input.IsKeyboardKeyDown(KeyboardKey.Up)); // Green sprites move with arrows
+
+            red.Draw(); // Red astronaut drawn on window
+            green.Draw(); // Green astronaut drawn on window
         }
     }
 }

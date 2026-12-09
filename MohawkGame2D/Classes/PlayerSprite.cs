@@ -5,90 +5,130 @@ namespace MohawkGame2D
 {
     public class PlayerSprite
     {
-        Texture2D AstronautSprites;
-        public Vector2 Position = new Vector2(100, 100);
-        int currentFrame;
-        int[] currentAnimation;
-        int spriteRow = 0; // 0 = Red, 1 = green
-        bool facingRight = true;
+        static Texture2D AstronautSprites; // Sprite map
 
-        // Animations
+        // Position variables
+        public Vector2 Position;
+        int spriteRow;
+        float speed = 2f;
+
+        // Animation variables
+        int currentFrame; // Switches frame of animation
+        int[] currentAnimation; // Chooses animation loop
+        bool facingRight = true; // Tracks if left or right
+
+        // Timing variables
+        int animationTick = 0;
+        const int animationFrameDelay = 3;
+
+        // Animation loops
         static readonly int[] stillRight = [0];
-        static readonly int[] moveRight = [1, 2];
+        static readonly int[] moveRight = [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2];
         static readonly int[] jumpRight = [3];
         static readonly int[] stillLeft = [7];
-        static readonly int[] moveLeft = [5, 6];
+        static readonly int[] moveLeft = [5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6];
         static readonly int[] jumpLeft = [4];
 
-        // Size
-        const int width = 21;
-        const int height = 26;
-
-        public void Setup()
+        // Subset information
+        static Vector2[] frameOrigins = // Top left of each sprite's position
         {
-            AstronautSprites = Graphics.LoadTexture("../../Assets/graphics/Spacemen.png"); // Load spritesheet
-            currentAnimation = stillRight; // Set initial animation
+            new Vector2(1, 1), // Frame 0
+            new Vector2(20, 1), // Frame 1
+            new Vector2(43, 1), // Frame 2
+            new Vector2(63, 1), // Frame 3
+            new Vector2(86, 1), // Frame 4
+            new Vector2(109, 1), // Frame 5
+            new Vector2(128, 1), // Frame 6
+            new Vector2(151, 1)  // Frame 7
+        };
+
+        static Vector2[] frameSizes = // Dimensions of each sprite
+        {
+            new Vector2(18, 26), // Frame 0
+            new Vector2(22, 26), // Frame 1
+            new Vector2(18, 26), // Frame 2
+            new Vector2(22, 26), // Frame 3
+            new Vector2(22, 26), // Frame 4
+            new Vector2(18, 26), // Frame 5
+            new Vector2(22, 26), // Frame 6
+            new Vector2(18, 26)  // Frame 7
+        };
+
+        public PlayerSprite(Vector2 startPosition, int row) // Call to Game
+        {
+            Position = startPosition;
+            spriteRow = row;
+            currentAnimation = stillRight;
         }
 
-        public void Update()
+        public static void LoadSprites() // Load spritesheet from spot in directory
+        {
+            AstronautSprites = Graphics.LoadTexture("../../../MohawkGame2D/Assets/graphics/Spacemen.png");
+        }
+
+        // Sprite animations tied to bools
+        public void Update(bool left, bool right, bool jump)
         {
             bool hasMoved = false;
 
-            // Movement animation determination
-            // Left jump
-            if (Input.IsKeyboardKeyDown(KeyboardKey.A) && Input.IsKeyboardKeyDown(KeyboardKey.W))
+            // Left movement
+            if (left)
             {
-                currentAnimation = jumpLeft;
+                Position.X -= speed;
                 facingRight = false;
                 hasMoved = true;
             }
 
-            // Left move
-            else if (Input.IsKeyboardKeyDown(KeyboardKey.A))
+            // Right movement
+            else if (right)
             {
-                currentAnimation = moveLeft;
-                facingRight = false;
-                hasMoved = true;
-            }
-
-            // Right jump
-            else if (Input.IsKeyboardKeyDown(KeyboardKey.D) && Input.IsKeyboardKeyDown(KeyboardKey.W))
-            {
-                currentAnimation = jumpRight;
+                Position.X += speed;
                 facingRight = true;
                 hasMoved = true;
             }
 
-            // Right move
-            else if (Input.IsKeyboardKeyDown(KeyboardKey.D))
+            // Jump animation takes priority, even when standing still
+            if (jump)
             {
-                currentAnimation = moveRight;
-                facingRight = true;
-                hasMoved = true;
+                currentAnimation = facingRight ? jumpRight : jumpLeft;
+                currentFrame = 0;
+                animationTick = 0;
             }
 
-            // Return to stillRight or stillLeft based on last movement
-            if (!hasMoved)
+            // Standing still
+            else if (!hasMoved)
             {
                 currentAnimation = facingRight ? stillRight : stillLeft;
                 currentFrame = 0;
+                animationTick = 0;
             }
 
+            // Walking animation
             else
             {
-                currentFrame = (currentFrame + 1) % currentAnimation.Length;
+                currentAnimation = facingRight ? moveRight : moveLeft;
+
+                animationTick++;
+
+                if (animationTick >= animationFrameDelay)
+                {
+                    currentFrame = (currentFrame + 1) % currentAnimation.Length;
+                    animationTick = 0;
+                }
             }
+        }
 
-            // Select sprite from sheet
+        public void Draw() // Manages picking sprites from sprite sheet
+        {
             int spriteFrame = currentAnimation[currentFrame];
-            int subsetX = spriteFrame * width;
-            int subsetY = spriteRow * height;
 
-            Vector2 subsetOrigin = new Vector2(subsetX, subsetY);
-            Vector2 subsetSize = new Vector2(width, height);
+            Vector2 subsetOrigin = frameOrigins[spriteFrame];
+            subsetOrigin.Y += spriteRow * 27;
 
-            Graphics.Scale = 2f; // Double sprite scale for astros
-            Graphics.DrawSubset(AstronautSprites, Position, subsetOrigin, subsetSize); // Draw astro
+            Vector2 subsetSize = frameSizes[spriteFrame];
+
+            Graphics.Scale = 2f;
+            Graphics.DrawSubset(AstronautSprites, Position, subsetOrigin, subsetSize);
         }
     }
 }
