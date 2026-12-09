@@ -18,4 +18,12 @@
   <ItemGroup>
     <PackageReference Include="Raylib-cs" Version="7.0.1" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="MohawkGame2D\Audio\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="MohawkGame2D\Audio\Neon Starlight Loop1.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 </Project>
