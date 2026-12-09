@@ -1,14 +1,29 @@
 ﻿// Include the namespaces (code libraries) you need below.
 using System;
+using System.Collections.Generic;
 using System.Numerics;
-using System.Security.Cryptography.X509Certificates;
+using System.Runtime.InteropServices;
 
 // The namespace your code is in.
 namespace MohawkGame2D
 {
+    /// <summary>
+    ///     Your game code goes inside this class!
+    /// </summary>
     public class Game
     {
+        /// <summary>
+        ///     Setup runs once before the game loop begins.
+        /// </summary>
+        public void Setup()
+        {
+        }
 
+        /// <summary>
+        ///     Update runs every frame.
+        /// </summary>
+        public void Update()
+        {
+        }
     }
-
 }
