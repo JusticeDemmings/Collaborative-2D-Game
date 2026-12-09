@@ -78,6 +78,5 @@ public class Player
         Draw.LineSize = 2;
         Draw.Rectangle(Position - Size / 2, Size);
         Text.Size = 20;
-        //Text.Draw($"{CoyoteFrames}", Position - new Vector2(10, Size.Y));
     }
 }
