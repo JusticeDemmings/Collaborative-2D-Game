@@ -46,6 +46,7 @@ namespace MohawkGame2D
             //Set bgm volume and play
             Audio.SetVolume(bgm, 1.0f);
             Audio.Play(bgm);
+            
             // Initialize player characters
             PlayerSprite.LoadSprites();
             red = new PlayerSprite(new Vector2(100, 100), 0);
@@ -89,10 +90,6 @@ namespace MohawkGame2D
                 Text.Size = 40;
                 Text.Draw("Press R to Restart", 750, 540);
                 Audio.Play(vic);
-            Window.ClearBackground(Color.OffWhite);
-
-            red.Update(Input.IsKeyboardKeyDown(KeyboardKey.A), Input.IsKeyboardKeyDown(KeyboardKey.D), Input.IsKeyboardKeyDown(KeyboardKey.W)); // Red sprites move with WASD
-            green.Update(Input.IsKeyboardKeyDown(KeyboardKey.Left), Input.IsKeyboardKeyDown(KeyboardKey.Right), Input.IsKeyboardKeyDown(KeyboardKey.Up)); // Green sprites move with arrows
 
                 //Win Reset
                 if (Input.IsKeyboardKeyPressed(KeyboardKey.R) == true)
@@ -103,13 +100,18 @@ namespace MohawkGame2D
 
                 return;
             }
+
+            // Red sprites move with WASD
+            red.Update(Input.IsKeyboardKeyDown(KeyboardKey.A), Input.IsKeyboardKeyDown(KeyboardKey.D), Input.IsKeyboardKeyDown(KeyboardKey.W));
+            
+            // Green sprites move with arrows
+            green.Update(Input.IsKeyboardKeyDown(KeyboardKey.Left), Input.IsKeyboardKeyDown(KeyboardKey.Right), Input.IsKeyboardKeyDown(KeyboardKey.Up));
+
             if (menu.starting == false)
             {
                 menu.Update();
                 return;
             }
-
-            Window.ClearBackground(Color.White);
 
             // Example of using the scoreboard
             scoreboard.DrawScoreboard();
@@ -123,8 +125,12 @@ namespace MohawkGame2D
                 // Example of adding score when space is pressed
                 scoreboard.AddScore();
             }
-            red.Draw(); // Red astronaut drawn on window
-            green.Draw(); // Green astronaut drawn on window
+
+            // Red astronaut drawn on window
+            red.Draw();
+
+            // Green astronaut drawn on window
+            green.Draw();
         }
     }
 }
