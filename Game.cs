@@ -157,7 +157,9 @@ namespace MohawkGame2D
                     Stars[i] = new();
                 }
             }
+            
             P1.Update();
+            
             foreach (Platform platform in Platforms)
             {
                 platform.Update();
