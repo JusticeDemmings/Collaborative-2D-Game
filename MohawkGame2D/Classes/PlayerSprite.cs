@@ -15,15 +15,15 @@ namespace MohawkGame2D
         // Animation variables
         int currentFrame; // Switches frame of animation
         int[] currentAnimation; // Chooses animation loop
-        bool facingRight = true; // Tracks if left or right
+        bool facingRight = true; // Tracks left or right status
 
         // Timing variables
         int animationTick = 0;
-        const int animationFrameDelay = 3;
+        const int animationFrameDelay = 0;
 
         // Animation loops
         static readonly int[] stillRight = [0];
-        static readonly int[] moveRight = [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2];
+        static readonly int[] moveRight = [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2]; // 16 frames of animation
         static readonly int[] jumpRight = [3];
         static readonly int[] stillLeft = [7];
         static readonly int[] moveLeft = [5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6];
@@ -32,11 +32,11 @@ namespace MohawkGame2D
         // Subset information
         static Vector2[] frameOrigins = // Top left of each sprite's position
         {
-            new Vector2(1, 1), // Frame 0
-            new Vector2(20, 1), // Frame 1
-            new Vector2(43, 1), // Frame 2
-            new Vector2(63, 1), // Frame 3
-            new Vector2(86, 1), // Frame 4
+            new Vector2(1, 1), // Frame 0 (still, right)
+            new Vector2(20, 1), // Frame 1 (first walking, right)
+            new Vector2(43, 1), // Frame 2 (second walking, right)
+            new Vector2(63, 1), // Frame 3 (jump)
+            new Vector2(86, 1), // Frame 4 (
             new Vector2(109, 1), // Frame 5
             new Vector2(128, 1), // Frame 6
             new Vector2(151, 1)  // Frame 7
@@ -54,7 +54,7 @@ namespace MohawkGame2D
             new Vector2(18, 26)  // Frame 7
         };
 
-        public PlayerSprite(Vector2 startPosition, int row) // Call to Game
+        public PlayerSprite(Vector2 startPosition, int row) // Call in Game file
         {
             Position = startPosition;
             spriteRow = row;
@@ -67,6 +67,7 @@ namespace MohawkGame2D
         }
 
         // Sprite animations tied to bools
+        // Different controls can be assigned for each instance of PlayerSprite
         public void Update(bool left, bool right, bool jump)
         {
             bool hasMoved = false;

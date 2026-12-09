@@ -25,11 +25,13 @@ namespace MohawkGame2D
         {
             Window.ClearBackground(Color.OffWhite);
 
-            red.Update(Input.IsKeyboardKeyDown(KeyboardKey.A), Input.IsKeyboardKeyDown(KeyboardKey.D), Input.IsKeyboardKeyDown(KeyboardKey.W)); // Red sprites move with WASD
-            green.Update(Input.IsKeyboardKeyDown(KeyboardKey.Left), Input.IsKeyboardKeyDown(KeyboardKey.Right), Input.IsKeyboardKeyDown(KeyboardKey.Up)); // Green sprites move with arrows
+            // Sprites move and change with Update's assigned bools: left, right, and up
+            red.Update(Input.IsKeyboardKeyDown(KeyboardKey.A), Input.IsKeyboardKeyDown(KeyboardKey.D), Input.IsKeyboardKeyDown(KeyboardKey.W));
+            green.Update(Input.IsKeyboardKeyDown(KeyboardKey.Left), Input.IsKeyboardKeyDown(KeyboardKey.Right), Input.IsKeyboardKeyDown(KeyboardKey.Up));
 
-            red.Draw(); // Red astronaut drawn on window
-            green.Draw(); // Green astronaut drawn on window
+            // Sprites drawn in window
+            red.Draw();
+            green.Draw();
         }
     }
 }
