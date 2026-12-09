@@ -18,6 +18,11 @@ namespace MohawkGame2D
         Sound lose;
         Sound vic;
 
+        //Scoreboard class instance
+        Scoreboard scoreboard = new Scoreboard();
+        //Menu class instance
+        themenu menu = new themenu();
+
         public void RestartGame()
         {
             //Reset Game States
@@ -27,8 +32,6 @@ namespace MohawkGame2D
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
-        Scoreboard scoreboard = new Scoreboard(); //Scoreboard class instance
-        themenu menu = new themenu(); //Menu class instance
         public void Setup()
         {
             //Window Setup
@@ -102,14 +105,18 @@ namespace MohawkGame2D
             }
 
             Window.ClearBackground(Color.White);
-             
-            scoreboard.DrawScoreboard(); // Example of using the scoreboard
+
+            // Example of using the scoreboard
+            scoreboard.DrawScoreboard();
 
             //Loop bgm
             Raylib.UpdateMusicStream(bgm);
-            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space)) //change to down to make it rain!
+
+            //change to down to make it rain!
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space)) 
             {
-                scoreboard.AddScore(); // Example of adding score when space is pressed
+                // Example of adding score when space is pressed
+                scoreboard.AddScore();
             }
         }
     }
