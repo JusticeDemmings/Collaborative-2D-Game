@@ -9,6 +9,10 @@ namespace MohawkGame2D
 
         // Position variables
         public Vector2 Position;
+        public Vector2 Velocity;
+        public Vector2 Size = new Vector2(20, 30);
+        public bool IsGrounded = false;
+        public int CoyoteFrames = 6;
         int spriteRow;
 
         // Animation variables
@@ -72,11 +76,13 @@ namespace MohawkGame2D
             // Track which direction the player is facing
             if (left)
             {
+                Position.X -= 2;
                 facingRight = false;
             }
 
             else if (right)
             {
+                Position.X += 2;
                 facingRight = true;
             }
 
@@ -129,6 +135,14 @@ namespace MohawkGame2D
         {
             Position.X = Math.Clamp(Position.X, 0, screenWidth - 32);
             Position.Y = Math.Clamp(Position.Y, 0, screenHeight - 32);
+        }
+
+        public Vector2[] GetNextPosition()
+        {
+            return new Vector2[]
+            {
+        Position + Velocity * Time.DeltaTime
+            };
         }
     }   
 }

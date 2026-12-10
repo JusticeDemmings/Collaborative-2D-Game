@@ -27,19 +27,15 @@ namespace MohawkGame2D
         //////Menu class instance
         themenu menu = new themenu();
 
-        Player P1 = new(new Vector2(413, 446));
-        Player P2 = new(new Vector2(1239, 446));
         PlayerSprite red;
         PlayerSprite green;
-        List<Platform> Platforms = [];
+        List<Platform> Platforms = new List<Platform>();
         Star[] Stars = new Star[50];
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
         Player P1 = new(0, KeyboardKey.A, KeyboardKey.D, KeyboardKey.W);
         Player P2 = new(1, KeyboardKey.Left, KeyboardKey.Right, KeyboardKey.Up);
-
-        List<Platform> Platforms = [];
 
         /// <summary>
         ///     Setup runs once before the game loop begins.
@@ -68,18 +64,6 @@ namespace MohawkGame2D
             {
                 Stars[i] = new();
             }
-            
-            P1 = new(new Vector2(Window.Width * 0.25f, Window.Height * 0.5f - 20));
-            Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height * 0.75f), new Vector2(150, 10), [0, 0], [0, 0]));
-            Platforms.Add(new(new Vector2(Window.Width * 0.25f, Window.Height * 0.5f), new Vector2(150, 10), [100, 0.5f], [0, 0]));
-            Platforms.Add(new(new Vector2(Window.Width * 0.75f, Window.Height * 0.5f), new Vector2(150, 10), [100, 0.5f], [0, 0]));
-            Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height), new Vector2(Window.Width, 5), [0, 0], [0, 0]));
-
-            P2 = new(new Vector2(Window.Width * 0.75f, Window.Height * 0.5f - 20));
-            Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height * 0.75f), new Vector2(150, 10), [0, 0], [0, 0]));
-            Platforms.Add(new(new Vector2(Window.Width * 0.25f, Window.Height * 0.5f), new Vector2(150, 10), [100, 0.5f], [0, 0]));
-            Platforms.Add(new(new Vector2(Window.Width * 0.75f, Window.Height * 0.5f), new Vector2(150, 10), [100, 0.5f], [0, 0]));
-            Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height), new Vector2(Window.Width, 5), [0, 0], [0, 0]));
 
             menu.Setup();
             P1 = new(0, KeyboardKey.A, KeyboardKey.D, KeyboardKey.W);
@@ -103,20 +87,20 @@ namespace MohawkGame2D
             Raylib.UpdateMusicStream(bgm);
 
             // Red sprites move with WASD
-            red.Update(Input.IsKeyboardKeyDown(KeyboardKey.A), Input.IsKeyboardKeyDown(KeyboardKey.D), Input.IsKeyboardKeyDown(KeyboardKey.W));
+            red.UpdateAnimation(Input.IsKeyboardKeyDown(KeyboardKey.A), Input.IsKeyboardKeyDown(KeyboardKey.D), Input.IsKeyboardKeyDown(KeyboardKey.W));
 
             red.KeepPlayerOnScreen(Window.Width, Window.Height);
 
             // Green sprites move with arrows
-            green.Update(Input.IsKeyboardKeyDown(KeyboardKey.Left), Input.IsKeyboardKeyDown(KeyboardKey.Right), Input.IsKeyboardKeyDown(KeyboardKey.Up));
+            green.UpdateAnimation(Input.IsKeyboardKeyDown(KeyboardKey.Left), Input.IsKeyboardKeyDown(KeyboardKey.Right), Input.IsKeyboardKeyDown(KeyboardKey.Up));
 
             green.KeepPlayerOnScreen(Window.Width, Window.Height);
 
             foreach (Platform platform in Platforms)
             {
                 platform.Update();
-                platform.PlayerCollision(P1);
-                platform.PlayerCollision(P2);
+                platform.PlayerCollision(red);
+                platform.PlayerCollision(green);
             }
 
             for (int i = 0; i < Stars.Length; i++)
@@ -178,19 +162,9 @@ namespace MohawkGame2D
                 menu.Update();
                 return;
             }
-            Window.ClearBackground(new Color(16));
-
-            // Update platforms once
-            foreach (Platform platform in Platforms)
-            {
-                platform.Update();
-            }
 
             // Example of using the scoreboard
             scoreboard.DrawScoreboard();
-            // Update both players and check their collisions
-            P1.Update();
-            P2.Update();
 
             //change to down to make it rain!
             if (Input.IsKeyboardKeyPressed(KeyboardKey.Space))
@@ -198,10 +172,11 @@ namespace MohawkGame2D
                 // Example of adding score when space is pressed
                 scoreboard.AddScore();
             }
+            
             foreach (Platform platform in Platforms)
             {
-                platform.PlayerCollision(P1);
-                platform.PlayerCollision(P2);
+                platform.PlayerCollision(red);
+                platform.PlayerCollision(green);
             }
         }
     }

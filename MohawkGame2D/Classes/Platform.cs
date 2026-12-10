@@ -9,13 +9,16 @@ public class Platform
 {
     public Vector2 StartPosition;
     public Vector2 Position;
+    public Vector2 Velocity;
     public Vector2 Size;
+    public bool IsGrounded;
+    public int CoyoteFrames;
     public Dictionary<string, Vector2> Bounds = [];
     public float[] OscillationX;
     public float[] OscillationY;
 
     // Tracks which players are standing on this platform.
-    public List<Player> PlayersOnPlatform = [];
+    public List<PlayerSprite> PlayersOnPlatform = [];
 
     public Platform(Vector2 Position, Vector2 Size, float[] OscillationX, float[] OscillationY)
     {
@@ -50,7 +53,7 @@ public class Platform
         Draw.Rectangle(Position - Size / 2, Size);
     }
 
-    public void PlayerCollision(Player player)
+    public void PlayerCollision(PlayerSprite player)
     {
         Vector2 playerNextPosition = player.GetNextPosition()[0];
 
