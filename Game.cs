@@ -61,6 +61,8 @@ namespace MohawkGame2D
             Platforms.Add(new(new Vector2(Window.Width * 0.25f, Window.Height * 0.5f), new Vector2(150, 10), [0, 0], [0, 0]));
             Platforms.Add(new(new Vector2(Window.Width * 0.75f, Window.Height * 0.5f), new Vector2(150, 10), [0, 0], [0, 0]));
             Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height), new Vector2(Window.Width, 5), [0, 0], [0, 0]));
+
+            menu.Setup();
         }
 
         public void Update()
@@ -143,6 +145,7 @@ namespace MohawkGame2D
             if (menu.starting == false)
             {
                 menu.Update();
+                Graphics.Scale = 1.0f;
                 return;
             }
 
