@@ -5,9 +5,14 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Numerics;
+using System.Runtime.Serialization;
 
+// The namespace your code is in.
 namespace MohawkGame2D
 {
+    /// <summary>
+    ///     Your game code goes inside this class!
+    /// </summary>
     public class Game
     {
         //Structs for Win/Lose and Audio
@@ -31,7 +36,14 @@ namespace MohawkGame2D
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
+        Player P1 = new(0, KeyboardKey.A, KeyboardKey.D, KeyboardKey.W);
+        Player P2 = new(1, KeyboardKey.Left, KeyboardKey.Right, KeyboardKey.Up);
 
+        List<Platform> Platforms = [];
+
+        /// <summary>
+        ///     Setup runs once before the game loop begins.
+        /// </summary>
         public void Setup()
         {
             //Window Setup
@@ -70,8 +82,18 @@ namespace MohawkGame2D
             Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height), new Vector2(Window.Width, 5), [0, 0], [0, 0]));
 
             menu.Setup();
+            P1 = new(0, KeyboardKey.A, KeyboardKey.D, KeyboardKey.W);
+            P2 = new(1, KeyboardKey.Left, KeyboardKey.Right, KeyboardKey.Up);
+            
+            Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height * 0.75f), new Vector2(150, 10), [0, 0], [0, 0]));
+            Platforms.Add(new(new Vector2(Window.Width * 0.25f, Window.Height * 0.5f), new Vector2(150, 10), [0, 0], [0, 0]));
+            Platforms.Add(new(new Vector2(Window.Width * 0.75f, Window.Height * 0.5f), new Vector2(150, 10), [0, 0], [0, 0]));
+            Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height), new Vector2(Window.Width, 5), [0, 0], [0, 0]));
         }
 
+        /// <summary>
+        ///     Update runs every frame.
+        /// </summary>
         public void Update()
         {
             //Clear Background
@@ -156,15 +178,30 @@ namespace MohawkGame2D
                 menu.Update();
                 return;
             }
+            Window.ClearBackground(new Color(16));
+
+            // Update platforms once
+            foreach (Platform platform in Platforms)
+            {
+                platform.Update();
+            }
 
             // Example of using the scoreboard
             scoreboard.DrawScoreboard();
+            // Update both players and check their collisions
+            P1.Update();
+            P2.Update();
 
             //change to down to make it rain!
             if (Input.IsKeyboardKeyPressed(KeyboardKey.Space))
             {
                 // Example of adding score when space is pressed
                 scoreboard.AddScore();
+            }
+            foreach (Platform platform in Platforms)
+            {
+                platform.PlayerCollision(P1);
+                platform.PlayerCollision(P2);
             }
         }
     }
