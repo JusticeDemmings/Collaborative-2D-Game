@@ -158,7 +158,7 @@ namespace MohawkGame2D
 
             if (menu.starting == false)
             {
-                Graphics.Scale = 1.0f;
+                Graphics.Scale = 3;
                 menu.Update();
                 return;
             }

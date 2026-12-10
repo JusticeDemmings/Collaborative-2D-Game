@@ -8,12 +8,13 @@ namespace MohawkGame2D
     public class themenu
     {
         string title;
-        Texture2D Start;
+        static Texture2D Logo;
         public bool starting = false;
         float outlinesize = 5f;
         public void Setup()
         {
-            Start = Graphics.LoadTexture("../../../Assets/graphics/Title.png"); // A placeholder is currently being used
+            Graphics.Scale = 3f;
+            Logo = Graphics.LoadTexture("../../../MohawkGame2D/Assets/graphics/Title.png"); // A placeholder is currently being used
         }
 
         public void Update()
@@ -21,7 +22,7 @@ namespace MohawkGame2D
             Window.ClearBackground(Color.Black); //
 
             Vector2 buttonPosition = new Vector2(700, 100);
-            Vector2 buttonSize = Start.Size;
+            Vector2 buttonSize = Logo.Size;
 
             Vector2 mousePosition = Input.GetMousePosition(); // this makes sure the mouse position is being tracked and checks if it's on the button
             if (mousePosition.X >= buttonPosition.X && mousePosition.X <= buttonPosition.X + buttonSize.X &&
@@ -36,7 +37,7 @@ namespace MohawkGame2D
                     starting = true;
                 }
             }
-            Graphics.Draw(Start, buttonPosition.X, buttonPosition.Y);
+            Graphics.Draw(Logo, buttonPosition.X, buttonPosition.Y);
             Text.Color = Color.White;
             Text.Draw("Click the logo to START", 775, 900); // press start
 
