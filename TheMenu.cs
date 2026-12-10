@@ -13,7 +13,7 @@ namespace MohawkGame2D
         float outlinesize = 5f;
         public void Setup()
         {
-            Graphics.Scale = 3f;
+            Graphics.Scale = 1f;
             Logo = Graphics.LoadTexture("../../../MohawkGame2D/Assets/graphics/Title.png"); // A placeholder is currently being used
         }
 
