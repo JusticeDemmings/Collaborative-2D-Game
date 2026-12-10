@@ -53,9 +53,9 @@ public class Platform
         Draw.Rectangle(Position - Size / 2, Size);
     }
 
-    public void PlayerCollision(PlayerSprite player)
+    public void PlayerCollision(PlayerSprite player, KeyboardKey left, KeyboardKey right, KeyboardKey jump)
     {
-        Vector2 playerNextPosition = player.GetNextPosition()[0];
+        Vector2 playerNextPosition = player.GetNextPosition(left, right, jump)[0];
 
         bool isAbovePlatform =
             playerNextPosition.X + player.Size.X / 2 > Bounds["left"].X &&

@@ -12,6 +12,12 @@ namespace MohawkGame2D
         public Vector2 Velocity;
         public Vector2 Size = new Vector2(20, 30);
         public bool IsGrounded = false;
+        const float Friction = 1800; // How fast you slow down when grounded.
+        const float JumpForce = -700;
+        const float TerminalVelocity = 750; // Maximum falling speed.
+        const float MovementSpeed = 1750; // How fast you reach maximum speed.
+        const float MaxSpeed = 200; // Maximum horizontal velocity.
+        const float Gravity = 1200;
         public int CoyoteFrames = 6;
         int spriteRow;
 
@@ -71,23 +77,28 @@ namespace MohawkGame2D
 
         // Sprite animations tied to bools
         // Different controls can be assigned for each instance of PlayerSprite
-        public void UpdateAnimation(bool left, bool right, bool jump)
+        public void UpdateAnimation(KeyboardKey left, KeyboardKey right, KeyboardKey jump)
         {
+            dynamic[] nextFrameData = GetNextPosition(left, right, jump);
+            Position = nextFrameData[0];
+            Velocity = nextFrameData[1];
+            bool isleft = Input.IsKeyboardKeyDown(left);
+            bool isright = Input.IsKeyboardKeyDown(right);
+            bool isjump = Input.IsKeyboardKeyDown(jump);
+            Vector2 updatedVelocity = Velocity;
             // Track which direction the player is facing
-            if (left)
+            if (isleft)
             {
-                Position.X -= 2;
                 facingRight = false;
             }
 
-            else if (right)
+            else if (isright)
             {
-                Position.X += 2;
                 facingRight = true;
             }
 
             // Jump animation; takes priority
-            if (jump)
+            if (isjump)
             {
                 currentAnimation = facingRight ? jumpRight : jumpLeft;
                 currentFrame = 0;
@@ -95,7 +106,7 @@ namespace MohawkGame2D
             }
 
             // Standing still
-            else if (!left && !right)
+            else if (!isleft && !isright)
             {
                 currentAnimation = facingRight ? stillRight : stillLeft;
                 currentFrame = 0;
@@ -136,13 +147,46 @@ namespace MohawkGame2D
             Position.X = Math.Clamp(Position.X, 0, screenWidth - 32);
             Position.Y = Math.Clamp(Position.Y, 0, screenHeight - 32);
         }
-
-        public Vector2[] GetNextPosition()
+        public dynamic[] GetNextPosition(KeyboardKey left, KeyboardKey right, KeyboardKey jump)
         {
-            return new Vector2[]
+            Vector2 updatedVelocity = Velocity;
+            float movementVector = Input.GetAxis(left, right);
+            if (movementVector != 0) // Move player if 'A' or 'D' is pressed, but not both
             {
-        Position + Velocity * Time.DeltaTime
-            };
+                updatedVelocity.X += movementVector * MovementSpeed * Time.DeltaTime;
+                updatedVelocity.X = Math.Clamp(updatedVelocity.X, -MaxSpeed, MaxSpeed); // Capping movement speed
+            }
+            else // Applying friction
+            {
+                if (Math.Abs(updatedVelocity.X) <= Friction * Time.DeltaTime)
+                {
+                    updatedVelocity.X = 0; // Preventing overshooting
+                }
+                else
+                {
+                    updatedVelocity.X -= MathF.CopySign(Friction * Time.DeltaTime, updatedVelocity.X);
+                }
+            }
+            if (IsGrounded & Input.IsKeyboardKeyPressed(jump)) // Only allowing jumping when player is grounded.
+            {
+                IsGrounded = false;
+                updatedVelocity.Y = JumpForce;
+                CoyoteFrames = 0;
+            }
+            if (!IsGrounded) // Applying gravity if not grounded.
+            {
+                updatedVelocity.Y += Gravity * Time.DeltaTime;
+                if (updatedVelocity.Y > TerminalVelocity) { updatedVelocity.Y = TerminalVelocity; }
+            }
+            return [Position + updatedVelocity * Time.DeltaTime, updatedVelocity];
         }
+
+        //public Vector2[] GetNextPosition()
+        //{
+        //    return new Vector2[]
+        //    {
+        //Position + Velocity * Time.DeltaTime
+        //    };
+        //}
     }   
 }

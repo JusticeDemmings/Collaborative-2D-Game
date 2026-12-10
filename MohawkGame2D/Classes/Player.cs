@@ -88,7 +88,7 @@ public class Player
 
         // Draws sprite
         // Animation updates when moving and jumping
-        sprite.UpdateAnimation(Velocity.X < -1, Velocity.X > 1, !IsGrounded);
+        //sprite.UpdateAnimation(Velocity.X < -1, Velocity.X > 1, !IsGrounded);
         sprite.Draw();
     }
 }

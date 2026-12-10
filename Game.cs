@@ -87,20 +87,20 @@ namespace MohawkGame2D
             Raylib.UpdateMusicStream(bgm);
 
             // Red sprites move with WASD
-            red.UpdateAnimation(Input.IsKeyboardKeyDown(KeyboardKey.A), Input.IsKeyboardKeyDown(KeyboardKey.D), Input.IsKeyboardKeyDown(KeyboardKey.W));
+            red.UpdateAnimation(KeyboardKey.A, KeyboardKey.D, KeyboardKey.W);
 
             red.KeepPlayerOnScreen(Window.Width, Window.Height);
 
             // Green sprites move with arrows
-            green.UpdateAnimation(Input.IsKeyboardKeyDown(KeyboardKey.Left), Input.IsKeyboardKeyDown(KeyboardKey.Right), Input.IsKeyboardKeyDown(KeyboardKey.Up));
+            green.UpdateAnimation(KeyboardKey.Left, KeyboardKey.Right, KeyboardKey.Up);
 
             green.KeepPlayerOnScreen(Window.Width, Window.Height);
 
             foreach (Platform platform in Platforms)
             {
                 platform.Update();
-                platform.PlayerCollision(red);
-                platform.PlayerCollision(green);
+                platform.PlayerCollision(red, KeyboardKey.A, KeyboardKey.D, KeyboardKey.W);
+                platform.PlayerCollision(green, KeyboardKey.Left, KeyboardKey.Right, KeyboardKey.Up);
             }
 
             for (int i = 0; i < Stars.Length; i++)
@@ -173,11 +173,6 @@ namespace MohawkGame2D
                 scoreboard.AddScore();
             }
             
-            foreach (Platform platform in Platforms)
-            {
-                platform.PlayerCollision(red);
-                platform.PlayerCollision(green);
-            }
         }
     }
 }
