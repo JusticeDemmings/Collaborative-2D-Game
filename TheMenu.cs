@@ -13,13 +13,12 @@ namespace MohawkGame2D
         float outlinesize = 5f;
         public void Setup()
         {
-            title = "Test";
-            Start = Graphics.LoadTexture("../../../assets/Start.png"); // A placeholder is currently being used
+            Start = Graphics.LoadTexture("../../../Assets/graphics/Title.png"); // A placeholder is currently being used
         }
 
         public void Update()
         {
-            Window.ClearBackground(Color.White); //
+            Window.ClearBackground(Color.Black); //
 
             Vector2 buttonPosition = new Vector2(700, 100);
             Vector2 buttonSize = Start.Size;
@@ -38,6 +37,7 @@ namespace MohawkGame2D
                 }
             }
             Graphics.Draw(Start, buttonPosition.X, buttonPosition.Y);
+            Text.Color = Color.White;
             Text.Draw("Click the logo to START", 775, 900); // press start
 
         }
