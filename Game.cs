@@ -1,37 +1,64 @@
-﻿using System;
-using System.IO;
+﻿// Include the namespaces (code libraries) you need below.
+using System;
+using System.Collections.Generic;
 using System.Numerics;
+using System.Runtime.Serialization;
 
+// The namespace your code is in.
 namespace MohawkGame2D
 {
+    /// <summary>
+    ///     Your game code goes inside this class!
+    /// </summary>
     public class Game
     {
-        PlayerSprite red;
-        PlayerSprite green;
+        Player P1 = new(0, KeyboardKey.A, KeyboardKey.D, KeyboardKey.W);
+        Player P2 = new(1, KeyboardKey.Left, KeyboardKey.Right, KeyboardKey.Up);
 
+        List<Platform> Platforms = [];
+
+        /// <summary>
+        ///     Setup runs once before the game loop begins.
+        /// </summary>
         public void Setup()
         {
-            // Player screen
-            Window.SetSize(1920, 1080);
-            Window.SetTitle("The Space Between");
+            
+            Window.SetTitle("Collaborative 2D Game");
+            Window.SetSize(800, 600);
 
-            // Initialize player characters
             PlayerSprite.LoadSprites();
-            red = new PlayerSprite(new Vector2(100, 100), 0);
-            green = new PlayerSprite(new Vector2(300, 100), 1);
+            P1 = new(0, KeyboardKey.A, KeyboardKey.D, KeyboardKey.W);
+            P2 = new(1, KeyboardKey.Left, KeyboardKey.Right, KeyboardKey.Up);
+            
+            Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height * 0.75f), new Vector2(150, 10), [0, 0], [0, 0]));
+            Platforms.Add(new(new Vector2(Window.Width * 0.25f, Window.Height * 0.5f), new Vector2(150, 10), [0, 0], [0, 0]));
+            Platforms.Add(new(new Vector2(Window.Width * 0.75f, Window.Height * 0.5f), new Vector2(150, 10), [0, 0], [0, 0]));
+            Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height), new Vector2(Window.Width, 5), [0, 0], [0, 0]));
         }
 
+        /// <summary>
+        ///     Update runs every frame.
+        /// </summary>
         public void Update()
         {
-            Window.ClearBackground(Color.OffWhite);
+            Window.ClearBackground(new Color(16));
 
-            // Sprites move and change with Update's assigned bools: left, right, and up
-            red.Update(Input.IsKeyboardKeyDown(KeyboardKey.A), Input.IsKeyboardKeyDown(KeyboardKey.D), Input.IsKeyboardKeyDown(KeyboardKey.W));
-            green.Update(Input.IsKeyboardKeyDown(KeyboardKey.Left), Input.IsKeyboardKeyDown(KeyboardKey.Right), Input.IsKeyboardKeyDown(KeyboardKey.Up));
+            // Update platforms once
+            foreach (Platform platform in Platforms)
+            {
+                platform.Update();
+            }
 
-            // Sprites drawn in window
-            red.Draw();
-            green.Draw();
+            // Update both players and check their collisions
+            P1.Update();
+            P2.Update();
+
+            foreach (Platform platform in Platforms)
+            {
+                platform.PlayerCollision(P1);
+                platform.PlayerCollision(P2);
+            }
         }
     }
+
 }

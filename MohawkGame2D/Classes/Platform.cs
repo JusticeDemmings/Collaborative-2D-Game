@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Numerics;
 
@@ -12,69 +13,74 @@ public class Platform
     public Dictionary<string, Vector2> Bounds = [];
     public float[] OscillationX;
     public float[] OscillationY;
-    public bool IsUnderPlayer;
+
+    // Tracks which players are standing on this platform.
+    public List<Player> PlayersOnPlatform = [];
 
     public Platform(Vector2 Position, Vector2 Size, float[] OscillationX, float[] OscillationY)
     {
         this.StartPosition = Position;
         this.Position = Position;
         this.Size = Size;
+
         Bounds.Add("top", Position + new Vector2(0, -Size.Y / 2));
         Bounds.Add("bottom", Position + new Vector2(0, Size.Y / 2));
         Bounds.Add("left", Position + new Vector2(-Size.X / 2, 0));
         Bounds.Add("right", Position + new Vector2(Size.X / 2, 0));
+
         this.OscillationX = OscillationX;
         this.OscillationY = OscillationY;
     }
-
-
 
     public void Update()
     {
         Draw.FillColor = Color.Gray;
         Draw.LineSize = 1;
-        Position = StartPosition + new Vector2(OscillationX[0] * MathF.Sin(OscillationX[1] * MathF.Tau * Time.SecondsElapsed), OscillationY[0] * MathF.Sin(OscillationY[1] * MathF.Tau * Time.SecondsElapsed));
+
+        Position = StartPosition + new Vector2(
+            OscillationX[0] * MathF.Sin(OscillationX[1] * MathF.Tau * Time.SecondsElapsed),
+            OscillationY[0] * MathF.Sin(OscillationY[1] * MathF.Tau * Time.SecondsElapsed)
+        );
+
         Bounds["top"] = Position + new Vector2(0, -Size.Y / 2);
         Bounds["bottom"] = Position + new Vector2(0, Size.Y / 2);
         Bounds["left"] = Position + new Vector2(-Size.X / 2, 0);
         Bounds["right"] = Position + new Vector2(Size.X / 2, 0);
+
         Draw.Rectangle(Position - Size / 2, Size);
     }
-    public void PlayerCollision(Player Player)
+
+    public void PlayerCollision(Player player)
     {
-        Vector2 playerNextPosition = Player.GetNextPosition()[0];
-        if (playerNextPosition.Y < Bounds["top"].Y & playerNextPosition.Y > Bounds["bottom"].Y)
+        Vector2 playerNextPosition = player.GetNextPosition()[0];
+
+        bool isAbovePlatform =
+            playerNextPosition.X + player.Size.X / 2 > Bounds["left"].X &&
+            playerNextPosition.X - player.Size.X / 2 < Bounds["right"].X;
+
+        bool isLanding =
+            player.Velocity.Y >= 0 &&
+            player.Position.Y + player.Size.Y / 2 <= Bounds["top"].Y &&
+            playerNextPosition.Y + player.Size.Y / 2 >= Bounds["top"].Y;
+
+        if (isAbovePlatform && isLanding)
         {
-            if (playerNextPosition.X + Player.Size.X / 2 <= Bounds["left"].X)
+            player.Position.Y = Bounds["top"].Y - player.Size.Y / 2;
+            player.Velocity.Y = 0;
+            player.IsGrounded = true;
+            player.CoyoteFrames = 6;
+
+            if (!PlayersOnPlatform.Contains(player))
             {
-                Player.Position.X = Bounds["left"].X - Player.Size.X / 2;
-                Player.Velocity.X = 0;
-            }
-            if (playerNextPosition.X - Player.Size.X / 2 >= Bounds["right"].X)
-            {
-                Player.Position.X = Bounds["right"].X + Player.Size.X / 2;
-                Player.Velocity.X = 0;
+                PlayersOnPlatform.Add(player);
             }
         }
-        if (playerNextPosition.X > Bounds["left"].X & playerNextPosition.X < Bounds["right"].X)
+
+        // Check whether this player has walked off the platform.
+        else if (PlayersOnPlatform.Contains(player) && !isAbovePlatform)
         {
-            if (playerNextPosition.Y + Player.Size.Y / 2 >= Bounds["top"].Y & Player.Position.Y + Player.Size.Y / 2 <= Position.Y & Player.Velocity.Y >= 0)
-            {
-                Player.Position.Y = Bounds["top"].Y - Player.Size.Y / 2;
-                Player.Velocity.Y = 0;
-                IsUnderPlayer = true;
-                Player.IsGrounded = true;
-                Player.CoyoteFrames = 6;
-            }
-        }
-        else if (IsUnderPlayer)
-        {
-            Player.CoyoteFrames = Math.Max(0, Player.CoyoteFrames - 1);
-            if (Player.CoyoteFrames == 0)
-            {
-                IsUnderPlayer = false;
-                Player.IsGrounded = false;
-            }
+            PlayersOnPlatform.Remove(player);
+            player.IsGrounded = false;
         }
     }
 }

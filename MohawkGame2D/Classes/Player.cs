@@ -20,12 +20,23 @@ public class Player
     const float MaxSpeed = 400; // Maximum horizontal velocity.
     const float Gravity = 1200;
 
-    public Player()
+    PlayerSprite sprite;
+    KeyboardKey left;
+    KeyboardKey right;
+    KeyboardKey jump;
+
+    public Player(int spriteRow, KeyboardKey left, KeyboardKey right, KeyboardKey jump)
     {
         Position = Window.Size / 2;
         Velocity = Vector2.Zero;
         Size = new Vector2(20, 30);
         CoyoteFrames = 6;
+
+        this.left = left;
+        this.right = right;
+        this.jump = jump;
+
+        sprite = new PlayerSprite(Vector2.Zero, spriteRow);
     }
 
     /// <summary>
@@ -37,7 +48,7 @@ public class Player
     public dynamic[] GetNextPosition()
     {
         Vector2 updatedVelocity = Velocity;
-        float movementVector = Input.GetAxis(KeyboardKey.A, KeyboardKey.D);
+        float movementVector = Input.GetAxis(left, right);
         if (movementVector != 0) // Move player if 'A' or 'D' is pressed, but not both
         {
             updatedVelocity.X += movementVector * MovementSpeed * Time.DeltaTime;
@@ -54,7 +65,7 @@ public class Player
                 updatedVelocity.X -= MathF.CopySign(Friction * Time.DeltaTime, updatedVelocity.X);
             }
         }
-        if (IsGrounded & Input.IsKeyboardKeyPressed(KeyboardKey.Space)) // Only allowing jumping when player is grounded.
+        if (IsGrounded & Input.IsKeyboardKeyPressed(jump)) // Only allowing jumping when player is grounded.
         {
             IsGrounded = false;
             updatedVelocity.Y = JumpForce;
@@ -73,10 +84,11 @@ public class Player
         Position = _[0];
         Velocity = _[1];
 
-        Draw.FillColor = new(0, 0, 255);
-        if (IsGrounded) { Draw.FillColor = new(0, 128, 255); }
-        Draw.LineSize = 2;
-        Draw.Rectangle(Position - Size / 2, Size);
-        Text.Size = 20;
+        sprite.Position = Position - new Vector2(18, 26);
+
+        // Draws sprite
+        // Animation updates when moving and jumping
+        sprite.UpdateAnimation(Velocity.X < -1, Velocity.X > 1, !IsGrounded);
+        sprite.Draw();
     }
 }

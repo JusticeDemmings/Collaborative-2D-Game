@@ -10,7 +10,6 @@ namespace MohawkGame2D
         // Position variables
         public Vector2 Position;
         int spriteRow;
-        float speed = 2f;
 
         // Animation variables
         int currentFrame; // Switches frame of animation
@@ -68,27 +67,20 @@ namespace MohawkGame2D
 
         // Sprite animations tied to bools
         // Different controls can be assigned for each instance of PlayerSprite
-        public void Update(bool left, bool right, bool jump)
+        public void UpdateAnimation(bool left, bool right, bool jump)
         {
-            bool hasMoved = false;
-
-            // Left movement
+            // Track which direction the player is facing
             if (left)
             {
-                Position.X -= speed;
                 facingRight = false;
-                hasMoved = true;
             }
 
-            // Right movement
             else if (right)
             {
-                Position.X += speed;
                 facingRight = true;
-                hasMoved = true;
             }
 
-            // Jump animation takes priority, even when standing still
+            // Jump animation; takes priority
             if (jump)
             {
                 currentAnimation = facingRight ? jumpRight : jumpLeft;
@@ -97,7 +89,7 @@ namespace MohawkGame2D
             }
 
             // Standing still
-            else if (!hasMoved)
+            else if (!left && !right)
             {
                 currentAnimation = facingRight ? stillRight : stillLeft;
                 currentFrame = 0;
@@ -118,6 +110,7 @@ namespace MohawkGame2D
                 }
             }
         }
+
 
         public void Draw() // Manages picking sprites from sprite sheet
         {
