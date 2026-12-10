@@ -13,7 +13,7 @@ namespace MohawkGame2D
         float outlinesize = 5f;
         public void Setup()
         {
-            Graphics.Scale = 1f;
+            Graphics.Scale = 3f;
             Logo = Graphics.LoadTexture("../../../MohawkGame2D/Assets/graphics/Title.png"); // A placeholder is currently being used
         }
 
@@ -21,8 +21,9 @@ namespace MohawkGame2D
         {
             Window.ClearBackground(Color.Black); //
 
-            Vector2 buttonPosition = new Vector2(700, 100);
-            Vector2 buttonSize = Logo.Size;
+            Vector2 buttonSize = Logo.Size * 3;
+            Vector2 buttonPosition = new Vector2(Window.Width / 2 - buttonSize.X * 0.5f, 100);
+            
 
             Vector2 mousePosition = Input.GetMousePosition(); // this makes sure the mouse position is being tracked and checks if it's on the button
             if (mousePosition.X >= buttonPosition.X && mousePosition.X <= buttonPosition.X + buttonSize.X &&
