@@ -57,8 +57,8 @@ namespace MohawkGame2D
             
             // Initialize player characters
             PlayerSprite.LoadSprites();
-            red = new PlayerSprite(new Vector2(450, 484), 0);
-            green = new PlayerSprite(new Vector2(1430, 484), 1);
+            red = new PlayerSprite(new Vector2(Window.Width * 0.15f, Window.Height * 0.4f), 0);
+            green = new PlayerSprite(new Vector2(Window.Width * 0.85f, Window.Height * 0.4f), 1);
 
             for (int i = 0; i < Stars.Length; i++)
             {
@@ -68,10 +68,14 @@ namespace MohawkGame2D
             menu.Setup();
             P1 = new(0, KeyboardKey.A, KeyboardKey.D, KeyboardKey.W);
             P2 = new(1, KeyboardKey.Left, KeyboardKey.Right, KeyboardKey.Up);
+
             
-            Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height * 0.75f), new Vector2(150, 10), [0, 0], [0, 0]));
-            Platforms.Add(new(new Vector2(Window.Width * 0.25f, Window.Height * 0.5f), new Vector2(150, 10), [0, 0], [0, 0]));
-            Platforms.Add(new(new Vector2(Window.Width * 0.75f, Window.Height * 0.5f), new Vector2(150, 10), [0, 0], [0, 0]));
+            Platforms.Add(new(new Vector2(Window.Width * 0.15f, Window.Height * 0.5f), new Vector2(150, 10), [0, 0], [0, 0]));
+            Platforms.Add(new(new Vector2(Window.Width * 0.85f, Window.Height * 0.5f), new Vector2(150, 10), [0, 0], [0, 0]));
+
+            Platforms.Add(new(new Vector2(Window.Width * 0.5f, Window.Height * 0.45f), new Vector2(150, 10), [0, 0], [0, 0]));
+            Platforms.Add(new(new Vector2(Window.Width * 0.35f, Window.Height * 0.6f), new Vector2(250, 10), [0, 0], [0, 0]));
+            Platforms.Add(new(new Vector2(Window.Width * 0.65f, Window.Height * 0.6f), new Vector2(250, 10), [0, 0], [0, 0]));
         }
 
         /// <summary>
