@@ -19,17 +19,17 @@ namespace MohawkGame2D
 
         //Scoreboard class instance
         Scoreboard scoreboard = new Scoreboard();
-        //Menu class instance
+        ////Menu class instance
         themenu menu = new themenu();
 
         Player P1 = new();
+        PlayerSprite red;
+        PlayerSprite green;
         List<Platform> Platforms = [];
         Star[] Stars = new Star[50];
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
-        PlayerSprite red;
-        PlayerSprite green;
 
         public void Setup()
         {
@@ -65,6 +65,53 @@ namespace MohawkGame2D
 
         public void Update()
         {
+            //Clear Background
+            Window.ClearBackground(Color.Black);
+
+            //Loop bgm
+            Raylib.UpdateMusicStream(bgm);
+
+            // Red sprites move with WASD
+            red.Update(Input.IsKeyboardKeyDown(KeyboardKey.A), Input.IsKeyboardKeyDown(KeyboardKey.D), Input.IsKeyboardKeyDown(KeyboardKey.W));
+
+            red.KeepPlayerOnScreen(Window.Width, Window.Height);
+
+            // Green sprites move with arrows
+            green.Update(Input.IsKeyboardKeyDown(KeyboardKey.Left), Input.IsKeyboardKeyDown(KeyboardKey.Right), Input.IsKeyboardKeyDown(KeyboardKey.Up));
+
+            green.KeepPlayerOnScreen(Window.Width, Window.Height);
+
+            foreach (Platform platform in Platforms)
+            {
+                platform.Update();
+                platform.PlayerCollision(P1);
+            }
+
+            for (int i = 0; i < Stars.Length; i++)
+            {
+                Stars[i].Update();
+                if (Stars[i].Timer == 0)
+                {
+                    Stars[i] = new();
+                }
+            }
+
+            // Red astronaut drawn on window
+            red.Draw();
+
+            // Green astronaut drawn on window
+            green.Draw();
+
+            if (red.Position.Y + 32 >= Window.Height || green.Position.Y + 32 >= Window.Height)
+            {
+                gameOver = true;
+            }
+
+            if (red.Position.X < green.Position.X + 32 && red.Position.X + 32 > green.Position.X && red.Position.Y < green.Position.Y + 32 && red.Position.Y + 32 > green.Position.Y)
+            {
+                win = true;
+            }
+
             //Loss State
             if (gameOver == true)
             {
@@ -75,6 +122,8 @@ namespace MohawkGame2D
                 Text.Color = Color.Black;
                 Text.Draw("Game Over", 600, 340);
                 Audio.Play(lose);
+
+                return;
             }
 
             //Win State
@@ -87,17 +136,9 @@ namespace MohawkGame2D
                 Text.Size = 150;
                 Text.Draw("You Win!", 600, 340);
                 Audio.Play(vic);
+
+                return;
             }
-
-            // Red sprites move with WASD
-            red.Update(Input.IsKeyboardKeyDown(KeyboardKey.A), Input.IsKeyboardKeyDown(KeyboardKey.D), Input.IsKeyboardKeyDown(KeyboardKey.W));
-
-            red.KeepPlayerOnScreen(Window.Width, Window.Height);
-
-            // Green sprites move with arrows
-            green.Update(Input.IsKeyboardKeyDown(KeyboardKey.Left), Input.IsKeyboardKeyDown(KeyboardKey.Right), Input.IsKeyboardKeyDown(KeyboardKey.Up));
-
-            green.KeepPlayerOnScreen(Window.Width, Window.Height);
 
             if (menu.starting == false)
             {
@@ -108,47 +149,11 @@ namespace MohawkGame2D
             // Example of using the scoreboard
             scoreboard.DrawScoreboard();
 
-            //Loop bgm
-            Raylib.UpdateMusicStream(bgm);
-
             //change to down to make it rain!
-            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space)) 
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space))
             {
                 // Example of adding score when space is pressed
                 scoreboard.AddScore();
-            }
-
-            // Red astronaut drawn on window
-            red.Draw();
-
-            // Green astronaut drawn on window
-            green.Draw();
-
-            for (int i = 0; i < Stars.Length; i++)
-            {
-                Stars[i].Update();
-                if (Stars[i].Timer == 0)
-                {
-                    Stars[i] = new();
-                }
-            }
-            
-            P1.Update();
-            
-            foreach (Platform platform in Platforms)
-            {
-                platform.Update();
-                platform.PlayerCollision(P1);
-            }
-
-            if (red.Position.Y + 32 >= Window.Height || green.Position.Y + 32 >= Window.Height)
-            {
-                gameOver = true;
-            }
-
-            if (red.Position.X < green.Position.X + 32 && red.Position.X + 32 > green.Position.X && red.Position.Y < green.Position.Y + 32 && red.Position.Y + 32 > green.Position.Y)
-            {
-                win = true;
             }
         }
     }
