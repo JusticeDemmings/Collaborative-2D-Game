@@ -25,13 +25,6 @@ namespace MohawkGame2D
         Player P1 = new();
         List<Platform> Platforms = [];
         Star[] Stars = new Star[50];
-
-        public void RestartGame()
-        {
-            //Reset Game States
-            gameOver = false;
-            win = false;
-        }
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
@@ -81,18 +74,7 @@ namespace MohawkGame2D
                 Text.Size = 150;
                 Text.Color = Color.Black;
                 Text.Draw("Game Over", 600, 340);
-                Text.Size = 40;
-                Text.Draw("Press R to Restart", 750, 540);
                 Audio.Play(lose);
-
-                //Loss Reset
-                if (Input.IsKeyboardKeyPressed(KeyboardKey.R) == true)
-                {
-                    RestartGame();
-                    Audio.Resume(bgm);
-                }
-
-                return;
             }
 
             //Win State
@@ -104,18 +86,7 @@ namespace MohawkGame2D
                 Text.Color = Color.Yellow;
                 Text.Size = 150;
                 Text.Draw("You Win!", 600, 340);
-                Text.Size = 40;
-                Text.Draw("Press R to Restart", 750, 540);
                 Audio.Play(vic);
-
-                //Win Reset
-                if (Input.IsKeyboardKeyPressed(KeyboardKey.R) == true)
-                {
-                    RestartGame();
-                    Audio.Resume(bgm);
-                }
-
-                return;
             }
 
             // Red sprites move with WASD
