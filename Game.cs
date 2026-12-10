@@ -17,9 +17,9 @@ namespace MohawkGame2D
         Sound lose;
         Sound vic;
 
-        //Scoreboard class instance
+        ////Scoreboard class instance
         Scoreboard scoreboard = new Scoreboard();
-        ////Menu class instance
+        //////Menu class instance
         themenu menu = new themenu();
 
         Player P1 = new();
