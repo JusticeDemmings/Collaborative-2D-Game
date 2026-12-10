@@ -38,7 +38,7 @@ namespace MohawkGame2D
                 }
             }
             Graphics.Draw(Start, buttonPosition.X, buttonPosition.Y);
-            Text.Draw("Click the logo to START", 775, 900); // press start
+            Text.Draw("Click the logo to START.", 775, 900); // press start
 
         }
     }
