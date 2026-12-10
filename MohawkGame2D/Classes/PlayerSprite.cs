@@ -10,7 +10,7 @@ namespace MohawkGame2D
         // Position variables
         public Vector2 Position;
         public Vector2 Velocity;
-        public Vector2 Size = new Vector2(20, 30);
+        public Vector2 Size = new Vector2(20, 100);
         public bool IsGrounded = false;
         const float Friction = 1800; // How fast you slow down when grounded.
         const float JumpForce = -700;
@@ -44,11 +44,11 @@ namespace MohawkGame2D
             new Vector2(1, 1), // Frame 0 (still, right)
             new Vector2(20, 1), // Frame 1 (first walking, right)
             new Vector2(43, 1), // Frame 2 (second walking, right)
-            new Vector2(63, 1), // Frame 3 (jump)
-            new Vector2(86, 1), // Frame 4 (
-            new Vector2(109, 1), // Frame 5
-            new Vector2(128, 1), // Frame 6
-            new Vector2(151, 1)  // Frame 7
+            new Vector2(63, 1), // Frame 3 (jump, right)
+            new Vector2(86, 1), // Frame 4 (jump, left)
+            new Vector2(109, 1), // Frame 5 (second walking, left)
+            new Vector2(128, 1), // Frame 6 (first walking, left)
+            new Vector2(151, 1)  // Frame 7 (still, left)
         };
 
         static Vector2[] frameSizes = // Dimensions of each sprite
@@ -180,13 +180,5 @@ namespace MohawkGame2D
             }
             return [Position + updatedVelocity * Time.DeltaTime, updatedVelocity];
         }
-
-        //public Vector2[] GetNextPosition()
-        //{
-        //    return new Vector2[]
-        //    {
-        //Position + Velocity * Time.DeltaTime
-        //    };
-        //}
     }   
 }

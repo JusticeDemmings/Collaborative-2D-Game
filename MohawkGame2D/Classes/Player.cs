@@ -35,8 +35,6 @@ public class Player
         this.left = left;
         this.right = right;
         this.jump = jump;
-
-        sprite = new PlayerSprite(Vector2.Zero, spriteRow);
     }
 
     /// <summary>
