@@ -20,9 +20,9 @@ public class Player
     const float MaxSpeed = 400; // Maximum horizontal velocity.
     const float Gravity = 1200;
 
-    public Player()
+    public Player(Vector2 startPosition)
     {
-        Position = Window.Size / 2;
+        Position = startPosition;
         Velocity = Vector2.Zero;
         Size = new Vector2(20, 30);
         CoyoteFrames = 6;

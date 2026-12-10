@@ -130,7 +130,7 @@ namespace MohawkGame2D
             Graphics.Scale = 2f;
             Graphics.DrawSubset(AstronautSprites, Position, subsetOrigin, subsetSize);
         }
-        
+
         public void KeepPlayerOnScreen(int screenWidth, int screenHeight)
         {
             Position.X = Math.Clamp(Position.X, 0, screenWidth - 32);
