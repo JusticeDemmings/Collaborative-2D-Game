@@ -22,6 +22,7 @@ namespace MohawkGame2D
         Sound lose;
         Sound vic;
 
+        bool losePlayed = false;
         ////Scoreboard class instance
         Scoreboard scoreboard = new Scoreboard();
         //////Menu class instance
@@ -141,6 +142,7 @@ namespace MohawkGame2D
                 Text.Color = Color.Black;
                 Text.Draw("Game Over", 600, 340);
                 Audio.Play(lose);
+                losePlayed = true;
 
                 return;
             }
