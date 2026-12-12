@@ -50,8 +50,6 @@ namespace MohawkGame2D
                 Text.Size = 150;
                 Text.Color = Color.Black;
                 Text.Draw("Game Over", 600, 340);
-                Text.Size = 40;
-                Text.Draw("Press R to Restart", 750, 540);
                 Audio.Play(lose);
             }
 
@@ -64,8 +62,6 @@ namespace MohawkGame2D
                 Text.Color = Color.Yellow;
                 Text.Size = 150;
                 Text.Draw("You Win!", 600, 340);
-                Text.Size = 40;
-                Text.Draw("Press R to Restart", 750, 540);
                 Audio.Play(vic);
             }
 
