@@ -45,6 +45,7 @@ namespace MohawkGame2D
         {
             //Window Setup
             Window.SetSize(1920, 1080);
+            Window.SetTitle("The Space Between");
             Window.ClearBackground(Color.Black);
 
             //Relative Paths for Audio
