@@ -53,15 +53,6 @@ namespace MohawkGame2D
                 Text.Size = 40;
                 Text.Draw("Press R to Restart", 750, 540);
                 Audio.Play(lose);
-
-                //Loss Reset
-                if (Input.IsKeyboardKeyPressed(KeyboardKey.R) == true)
-                {
-                    RestartGame();
-                    Audio.Resume(bgm);
-                }
-
-                return;
             }
 
             //Win State
@@ -76,15 +67,6 @@ namespace MohawkGame2D
                 Text.Size = 40;
                 Text.Draw("Press R to Restart", 750, 540);
                 Audio.Play(vic);
-
-                //Win Reset
-                if (Input.IsKeyboardKeyPressed(KeyboardKey.R) == true)
-                {
-                    RestartGame();
-                    Audio.Resume(bgm);
-                }
-
-                return;
             }
 
             //Loop bgm
