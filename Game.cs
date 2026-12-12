@@ -17,13 +17,6 @@ namespace MohawkGame2D
         Music bgm;
         Sound lose;
         Sound vic;
-
-        public void RestartGame()
-        {
-            //Reset Game States
-            gameOver = false;
-            win = false;
-        }
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
